@@ -48,7 +48,12 @@ export function ContactTerminal() {
       onSubmit={submit}
       className="pointer-events-auto mt-8 w-full max-w-md rounded-2xl border border-emerald-400/25 bg-black/40 p-5 backdrop-blur-xl"
     >
-      <div className="mb-4 flex items-center gap-2 text-emerald-300">
+      <div className="mb-4 flex items-center gap-2.5 text-emerald-300">
+        <img
+          src="/brian-profile.png"
+          alt=""
+          className="h-7 w-7 rounded-full object-cover ring-1 ring-emerald-400/40"
+        />
         <Terminal className="h-4 w-4" />
         <span className="font-mono text-xs uppercase tracking-[0.2em]">connect --new</span>
         <span className="ml-auto flex gap-1">

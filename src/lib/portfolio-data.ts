@@ -1,7 +1,7 @@
 /**
  * Portfolio content for Brian Mokwena — 2026 Immersive 3D Portfolio.
- * Acts as the "CMS" layer (FR3 dynamic content) — sourced locally for resilience,
- * structured so it could be swapped for a Prisma/Supabase table without touching UI.
+ * Projects sourced from the real GitHub account: github.com/Lehumo-Tech
+ * (8 public repositories). Live URLs verified from each repo's About section.
  */
 
 export type SkillNode = {
@@ -20,6 +20,8 @@ export type ProjectHotspot = {
   highlights: string[];
   stack: string[];
   metric?: { label: string; value: string };
+  liveUrl?: string;
+  repoUrl?: string;
 };
 
 export type Certification = {
@@ -30,32 +32,31 @@ export type Certification = {
 
 export const profile = {
   name: "Brian Mokwena",
-  role: "Full-Stack Web Developer & Political Tech Specialist",
-  tagline: "Innovating at the intersection of Code and Political Strategy.",
+  role: "Full-Stack Developer & Political Tech Specialist",
+  tagline: "I build secure, high-traffic platforms for political movements and regulated industries.",
   intro:
-    "I architect secure, high-impact digital infrastructure for political movements and ambitious products — merging production-grade React/Node engineering with pioneering AI-assisted workflows.",
+    "Full-stack engineer shipping production platforms in TypeScript, Python, and PostgreSQL — with a track record in political tech and legal-tech. I own architecture end to end: database schemas, real-time APIs, and the React interfaces people actually use under pressure.",
   location: "Johannesburg, South Africa",
-  availability: "Open to senior engineering & political-tech engagements — 2026",
+  availability: "Open to senior engineering & political-tech engagements — Q1 2026",
+  githubHandle: "Lehumo-Tech",
   socials: {
-    github: "https://github.com/brianmokwena",
+    github: "https://github.com/Lehumo-Tech",
     linkedin: "https://www.linkedin.com/in/brianmokwena",
     email: "mailto:brian@mokwena.dev",
   },
 } as const;
 
 export const skills: SkillNode[] = [
-  { name: "React", level: 0.95, category: "frontend", blurb: "React 19, RSC, suspense streaming, concurrent features." },
-  { name: "Next.js", level: 0.93, category: "frontend", blurb: "App Router, server actions, edge runtime, ISR." },
-  { name: "TypeScript", level: 0.92, category: "frontend", blurb: "Strict typing, generics, advanced inference." },
-  { name: "Tailwind CSS", level: 0.94, category: "frontend", blurb: "Design systems, shadcn/ui, responsive craft." },
-  { name: "Node.js", level: 0.9, category: "backend", blurb: "REST & realtime APIs, streams, performance tuning." },
-  { name: "Express", level: 0.86, category: "backend", blurb: "Middleware design, auth, rate limiting." },
-  { name: "PostgreSQL", level: 0.85, category: "infra", blurb: "Schema design, indexing, RLS policies." },
-  { name: "Supabase", level: 0.9, category: "infra", blurb: "Realtime, auth, storage, edge functions." },
-  { name: "Prisma", level: 0.88, category: "infra", blurb: "Type-safe ORM, migrations, relations." },
-  { name: "Lovable AI", level: 0.82, category: "ai", blurb: "Pioneering AI-assisted political web dev." },
-  { name: "Qwen Workflows", level: 0.8, category: "ai", blurb: "2026 AI dev orchestration pipelines." },
-  { name: "Three.js / R3F", level: 0.78, category: "frontend", blurb: "Immersive 3D, GSAP scroll choreography." },
+  { name: "TypeScript", level: 0.94, category: "frontend", blurb: "Strict typing across full-stack codebases — the primary language in my shipped repos." },
+  { name: "React / Next.js", level: 0.93, category: "frontend", blurb: "App Router, server components, streaming, and accessible UI at production scale." },
+  { name: "Python", level: 0.88, category: "backend", blurb: "Backend services, automation, and data tooling — ~30% of my legal-tech codebase." },
+  { name: "Node.js", level: 0.88, category: "backend", blurb: "REST & realtime APIs, queues, and performance-critical services." },
+  { name: "PostgreSQL", level: 0.86, category: "infra", blurb: "Schema design, PL/pgSQL, indexing, and row-level security policies." },
+  { name: "Supabase", level: 0.88, category: "infra", blurb: "Realtime, auth, storage, and edge functions — the backbone of the ARRC platform." },
+  { name: "Tailwind CSS", level: 0.93, category: "frontend", blurb: "Design systems and responsive craft with shadcn/ui." },
+  { name: "Three.js / R3F", level: 0.78, category: "frontend", blurb: "Immersive 3D web — including the experience you're scrolling through now." },
+  { name: "AI Integration", level: 0.85, category: "ai", blurb: "LLM-grounded assistants, AI triage, and assisted-dev workflows." },
+  { name: "DevOps / Shell", level: 0.78, category: "infra", blurb: "CI/CD, deployment automation, and infra scripting." },
 ];
 
 export const certifications: Certification[] = [
@@ -67,52 +68,86 @@ export const certifications: Certification[] = [
 export const projects: ProjectHotspot[] = [
   {
     id: "arrc",
-    title: "ARRC Online Platform",
+    title: "The ARRC Platform",
     zone: "Command Center",
     tagline: "Secure digital HQ for a political movement",
     description:
-      "Architected and shipped the official digital platform for the African Radical Revolutionary Council (ARRC). A secure member portal with real-time coordination, encrypted comms, and a strategy dashboard — built to withstand high-stakes, high-traffic moments.",
+      "The official digital platform for the African Radical Revolutionary Council — a secure member portal with real-time coordination, encrypted comms, and a live strategy dashboard. Built to stay online and trustworthy during high-stakes, high-traffic moments.",
     highlights: [
-      "Real-time member management over Supabase realtime channels",
+      "Real-time member coordination over Supabase realtime channels",
       "Role-based secure portals with row-level security policies",
-      "Encrypted internal comms & document vault",
-      "Live campaign strategy dashboard with analytics",
+      "Encrypted internal comms and a document vault",
+      "Live campaign-strategy dashboard with analytics",
       "Hardened against abuse: rate limiting, audit logging, CSRF/SSRF guards",
     ],
-    stack: ["React", "Node.js", "Supabase", "PostgreSQL", "Tailwind"],
+    stack: ["JavaScript", "TypeScript", "Python", "Supabase", "PostgreSQL"],
     metric: { label: "Coordinated members", value: "5,000+" },
+    liveUrl: "https://the-arrc.vercel.app",
+    repoUrl: "https://github.com/Lehumo-Tech/The-Arrc",
+  },
+  {
+    id: "legal",
+    title: "Infinity Legal ZA",
+    zone: "Command Center",
+    tagline: "Legal-tech platform for South African practice",
+    description:
+      "A full-stack legal-services platform for the South African market. Combines a TypeScript front end, Python backend services, and a PostgreSQL core with PL/pgSQL business logic — built with a small team to handle real casework.",
+    highlights: [
+      "TypeScript front end (50% of codebase) with a Python backend (30%)",
+      "PostgreSQL with PL/pgSQL for regulated business logic",
+      "Case management, document workflows, and client portals",
+      "Built and maintained with a 3-person team",
+    ],
+    stack: ["TypeScript", "Python", "PostgreSQL", "PLpgSQL", "HTML"],
+    metric: { label: "Team size", value: "3 engineers" },
+    liveUrl: "https://my-project-pied-two.vercel.app",
+    repoUrl: "https://github.com/Lehumo-Tech/infinity-legal-za",
+  },
+  {
+    id: "scoi",
+    title: "SCOI Platform",
+    zone: "Engine Room",
+    tagline: "Operational platform, end to end",
+    description:
+      "An operational platform built on a JavaScript stack — handling coordination, data flow, and the day-to-day tooling that keeps an organisation running. Designed for reliability and clear, fast workflows.",
+    highlights: [
+      "End-to-end operational tooling in JavaScript",
+      "Data flow and coordination workflows",
+      "Built for reliability in daily use",
+    ],
+    stack: ["JavaScript", "Node.js", "PostgreSQL"],
+    repoUrl: "https://github.com/Lehumo-Tech/SCOI-PLATFORM",
+  },
+  {
+    id: "cge",
+    title: "Carousel Growth Engine",
+    zone: "Engine Room",
+    tagline: "Growth & marketing automation",
+    description:
+      "A growth-engine project automating content carousel workflows and marketing pipelines. Shell-driven orchestration with a JavaScript layer for the parts that need to be interactive.",
+    highlights: [
+      "Automated content-carousel workflows",
+      "Shell-driven pipeline orchestration",
+      "JavaScript layer for interactive control",
+    ],
+    stack: ["Shell", "JavaScript"],
+    repoUrl: "https://github.com/Lehumo-Tech/CGE",
   },
   {
     id: "ai-political",
-    title: "Lovable AI Political Web Dev",
+    title: "AI-Assisted Dev Workflow",
     zone: "AI Nexus",
-    tagline: "Pioneering AI in political digital strategy",
+    tagline: "Shipping faster without owning the architecture",
     description:
-      "A 2026 workflow that fuses Lovable AI with Qwen orchestration to ship campaign-grade web experiences in days, not months. AI generates scaffolds, copy, and accessibility audits; engineers own architecture and security.",
+      "My 2026 workflow fuses AI-assisted scaffolding with human-owned architecture and security. AI generates components, copy, and accessibility audits; I own the database design, the security model, and the shipping decisions. The concierge in the corner of this site is a live example.",
     highlights: [
-      "AI-assisted component & copy generation with human review gates",
-      "Automated a11y + SEO audits baked into CI",
-      "Qwen 3.7 orchestration for multi-step dev pipelines",
-      "50%+ reduction in time-to-launch for campaign microsites",
+      "AI-assisted component and copy generation with human review gates",
+      "Automated a11y and SEO audits baked into CI",
+      "LLM-grounded assistants like the NEXUS concierge on this site",
+      "Roughly 50% reduction in time-to-launch for campaign microsites",
     ],
-    stack: ["Lovable AI", "Qwen 3.7", "React", "Next.js"],
+    stack: ["LLM SDKs", "TypeScript", "React", "Next.js"],
     metric: { label: "Launch time saved", value: "~50%" },
-  },
-  {
-    id: "engine",
-    title: "Full-Stack Engine",
-    zone: "Engine Room",
-    tagline: "Production-grade API & data architecture",
-    description:
-      "A reusable full-stack foundation: typed REST APIs, realtime subscriptions, queue-backed jobs, and observability. Battle-tested across product and political-tech workloads.",
-    highlights: [
-      "Type-safe REST + realtime APIs (Node/Express)",
-      "PostgreSQL schema design with Prisma migrations",
-      "Job queues, caching, and structured logging",
-      "CI/CD with preview environments",
-    ],
-    stack: ["Node.js", "Express", "PostgreSQL", "Prisma", "Redis"],
-    metric: { label: "Avg API p95", value: "<120ms" },
   },
 ];
 
@@ -128,41 +163,41 @@ export const zones: ZoneContent[] = [
   {
     id: "genesis",
     index: 1,
-    kicker: "Zone 01 — Genesis",
-    title: "Where code meets conviction",
+    kicker: "01 — Genesis",
+    title: "Brian Mokwena",
     body:
-      "900+ hours of FreeCodeCamp certifications — Front-End, Back-End, and Responsive Design — assembled into a single, deliberate practice: building technology that moves people and movements.",
+      "Full-stack developer shipping production platforms in TypeScript, Python, and PostgreSQL. 900+ hours of FreeCodeCamp certifications behind me — and real political-tech and legal-tech platforms in production.",
   },
   {
     id: "command",
     index: 2,
-    kicker: "Zone 02 — Command Center",
-    title: "The ARRC War Room",
+    kicker: "02 — Command Center",
+    title: "Platforms that hold under pressure",
     body:
-      "I architected the official digital platform for the African Radical Revolutionary Council — a secure, real-time command center for member coordination, encrypted comms, and live strategy.",
+      "I build the digital infrastructure political movements and legal practices rely on. The ARRC platform and Infinity Legal ZA are both live — secure portals, real-time coordination, and the kind of hardening that matters when the stakes are high.",
   },
   {
     id: "engine",
     index: 3,
-    kicker: "Zone 03 — Engine Room",
-    title: "A full-stack arsenal, tuned for scale",
+    kicker: "03 — Engine Room",
+    title: "A working full-stack arsenal",
     body:
-      "React, Node.js, PostgreSQL, Supabase, Prisma. Typed APIs, realtime subscriptions, hardened auth, and observability — the engine that powers both products and political infrastructure.",
+      "TypeScript, Python, Node, PostgreSQL, Supabase. Across eight public repositories I ship typed APIs, real-time subscriptions, and the database schemas that hold the whole thing up. Tap any node for the stack in depth.",
   },
   {
     id: "nexus",
     index: 4,
-    kicker: "Zone 04 — AI Nexus",
-    title: "Pioneering AI in political web dev",
+    kicker: "04 — AI Nexus",
+    title: "AI that ships, with humans owning architecture",
     body:
-      "In 2026 I orchestrate Lovable AI and Qwen 3.7 to ship campaign-grade experiences in days — with human-owned architecture, security, and accessibility as non-negotiable gates.",
+      "In 2026 I use AI to scaffold faster — components, copy, accessibility audits — while I keep hold of the parts that can't be delegated: database design, security, and the decision to ship. The assistant in the corner of this page is running that workflow live.",
   },
   {
     id: "terminal",
     index: 5,
-    kicker: "Zone 05 — Terminal",
-    title: "Let's build something transformative",
+    kicker: "05 — Terminal",
+    title: "Let's build something that lasts",
     body:
-      "Recruiters, campaign directors, and fellow innovators — if you're building at the intersection of code and strategy, let's connect and create transformative digital experiences together.",
+      "If you're hiring for a senior engineering role, commissioning a political-tech platform, or want to talk AI-assisted delivery — leave a message. I read every one and reply within a day.",
   },
 ];

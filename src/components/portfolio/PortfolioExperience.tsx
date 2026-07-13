@@ -72,22 +72,28 @@ export function PortfolioExperience() {
       {/* Footer — sits at the very end of the scroll (natural bottom on overflow) */}
       <footer className="relative z-20 border-t border-white/10 bg-black/60 px-6 py-8 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center">
-          <p className="text-sm text-slate-300">
-            <span className="font-semibold text-cyan-300">{profile.name}</span> — {profile.role}
-          </p>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/brian-profile.png"
+              alt=""
+              className="h-8 w-8 rounded-full object-cover ring-1 ring-cyan-400/40"
+            />
+            <p className="text-sm text-slate-300">
+              <span className="font-semibold text-cyan-300">{profile.name}</span> — {profile.role}
+            </p>
+          </div>
           <p className="max-w-xl text-xs leading-relaxed text-slate-500">
-            An immersive 3D portfolio. Built with React Three Fiber, GSAP-style scroll
-            choreography, and AI integration. {profile.availability}.
+            Built with React Three Fiber, TypeScript, and Prisma. {profile.availability}.
           </p>
           <div className="flex items-center gap-4 text-xs text-slate-500">
-            <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-slate-300">GitHub</a>
+            <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-slate-300">GitHub · {profile.githubHandle}</a>
             <span className="text-slate-700">·</span>
             <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-slate-300">LinkedIn</a>
             <span className="text-slate-700">·</span>
             <a href={profile.socials.email} className="transition-colors hover:text-slate-300">Email</a>
           </div>
           <p className="text-[10px] text-slate-600">
-            © {new Date().getFullYear()} {profile.name}. Crafted at the intersection of code & strategy.
+            © {new Date().getFullYear()} {profile.name}. {profile.location}.
           </p>
         </div>
       </footer>

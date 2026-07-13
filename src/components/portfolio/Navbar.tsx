@@ -42,9 +42,8 @@ export function Navbar() {
           className="group flex items-center gap-2.5"
           aria-label="Back to start"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-md border border-cyan-400/40 bg-cyan-400/10 font-mono text-sm font-bold text-cyan-300">
-            BM
-            <span className="absolute inset-0 rounded-md ring-1 ring-cyan-400/20 transition group-hover:ring-cyan-400/60" />
+          <span className="relative h-8 w-8 overflow-hidden rounded-full ring-1 ring-cyan-400/40 transition group-hover:ring-cyan-400/80">
+            <img src="/brian-profile.png" alt="" className="h-full w-full object-cover" />
           </span>
           <span className="hidden text-sm font-medium text-slate-200 sm:block">
             {profile.name}

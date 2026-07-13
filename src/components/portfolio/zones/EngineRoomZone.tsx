@@ -100,6 +100,8 @@ export function EngineRoomZone() {
       ))}
 
       <Hotspot id="engine" position={[0, 1.2, 0]} label="Full-Stack Engine" color={palette.emerald} zoneIndex={2} />
+      <Hotspot id="scoi" position={[-2.6, 0.8, 1.5]} label="SCOI Platform" color={palette.teal} zoneIndex={2} />
+      <Hotspot id="cge" position={[2.6, 0.8, 1.5]} label="Carousel Growth" color={palette.cyan} zoneIndex={2} />
     </group>
   );
 }

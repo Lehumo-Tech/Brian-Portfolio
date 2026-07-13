@@ -171,8 +171,9 @@ export function CommandCenterZone() {
         <pointsMaterial color={palette.amber} size={0.12} sizeAttenuation transparent opacity={0.8} blending={THREE.AdditiveBlending} depthWrite={false} />
       </points>
 
-      {/* clickable ARRC hotspot */}
+      {/* clickable hotspots — ARRC (center) + Infinity Legal (flank) */}
       <Hotspot id="arrc" position={[0, 1.5, 0]} label="ARRC Platform" color={palette.amber} zoneIndex={1} />
+      <Hotspot id="legal" position={[3.2, 0.4, 1]} label="Infinity Legal" color={palette.cyan} zoneIndex={1} />
     </group>
   );
 }

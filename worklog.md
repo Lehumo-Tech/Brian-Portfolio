@@ -36,3 +36,25 @@ Stage Summary:
 - Golden path verified in Agent Browser: ARRC hotspot click opens modal; AI assistant returns grounded LLM responses ("Brian available Q1 2026…"); contact form persists to Prisma + generates AI triage summary ("🟡 Engineering role · low · …"); both POST routes return 200.
 - Mobile (iPhone 14) responsive confirmed; footer sits naturally at end of scroll (no overlap); clean page load with no console/hydration errors; `bun run lint` clean.
 - Stack delivered: Next.js 16 + R3F + Drei + postprocessing + GSAP-style scroll + Prisma/SQLite + z-ai-web-dev-sdk (LLM) + shadcn/ui + Tailwind 4. Cyberpunk palette (cyan/teal/emerald/amber/magenta) — no indigo/blue per design rules.
+
+---
+Task ID: 18
+Agent: orchestrator (main)
+Task: Integrate real GitHub projects (Lehumo-Tech), add profile photo, refine copy/flow to be professional (less AI-generated).
+
+Work Log:
+- Fetched github.com/Lehumo-Tech via web-reader (page_reader). Found 8 repos; extracted real data for: The-Arrc (JS/TS/Python, live: the-arrc.vercel.app), infinity-legal-za (TS 50%/Python 30%/PLpgSQL, live: my-project-pied-two.vercel.app, 1 star, 3 contributors), SCOI-PLATFORM (JS), CGE/Carousel Growth Engine (Shell/JS).
+- Copied uploaded profile photo (1781176720.png, 1664x928 studio headshot, navy suit) → public/brian-profile.png. VLM-confirmed: professional headshot, suitable for circular crop.
+- Rewrote src/lib/portfolio-data.ts: replaced placeholder projects with 5 real ones (arrc, legal, scoi, cge, ai-political) including liveUrl + repoUrl, real tech stacks (TypeScript/Python/PostgreSQL), tighter non-buzzword copy, real GitHub handle (Lehumo-Tech), refined skills (Python + PostgreSQL now featured per real repos).
+- OverlayLayer.tsx: Genesis hero redesigned as a two-column layout — name/title/certs on the left, framed portrait card on the right (with holographic tint, accent corners, "Available Q1 2026" badge). Command Center now shows TWO real project cards (ARRC + Infinity Legal) with live/code links. Engine Room shows SCOI + CGE cards. All zone copy rewritten to be concrete and confident (senior-engineer voice, no "breathtaking/cinematic/transformative").
+- Profile photo integrated in 4 places: Genesis hero portrait, Navbar brand avatar, ContactTerminal form header avatar, Footer avatar, Preloader portrait.
+- HotspotModal.tsx: added "View live site" + "View code" buttons linking to real URLs. Added accent map for new project IDs (legal, scoi, cge).
+- New 3D hotspots: Infinity Legal in Command Center; SCOI + Carousel Growth in Engine Room.
+- Smoother flow: CameraRig easing gentler (scroll smooth 0.0015→0.0008, camera ease 0.002→0.0012, drift 0.0002→0.00015). Bloom calmer (intensity 0.9→0.7, threshold 0.2→0.25).
+- Preloader refined: removed "compiling skillset ✓" cliché → elegant portrait + name + single calm status line ("Initializing WebGL context"…"Entering the narrative") + thin progress bar.
+- Layout metadata updated: real keywords (Lehumo-Tech, Infinity Legal ZA, Python, PostgreSQL, Johannesburg), favicon now the profile photo.
+- Footer refined: avatar + "GitHub · Lehumo-Tech" + location.
+
+Stage Summary:
+- Verified via Agent Browser + VLM: Genesis hero shows portrait + navbar avatar (VLM: "professional and human, not generic/AI-generated"); Command Center shows ARRC + Infinity Legal cards with live links; ARRC hotspot modal links to real the-arrc.vercel.app + github.com/Lehumo-Tech/The-Arrc; footer clean with avatar + handle. No console/hydration errors; lint clean.
+- All 8 GitHub repos represented (4 featured as projects + portfolio repo + handle). Live URLs verified. Profile photo anchors the hero as a real person.

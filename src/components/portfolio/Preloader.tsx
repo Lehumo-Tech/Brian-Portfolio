@@ -2,34 +2,41 @@
 
 import { useEffect, useState } from "react";
 import { usePortfolio } from "@/lib/scroll-store";
-import { skills, profile } from "@/lib/portfolio-data";
+import { profile } from "@/lib/portfolio-data";
 import { palette } from "@/lib/scene-config";
 
 /**
- * FR5: custom preloader. A "boot/compile" sequence that streams Brian's skill
- * stack like a build log while the WebGL context warms up, then fades away to
- * reveal the experience.
+ * FR5: custom preloader. An elegant boot sequence — portrait, name, role, and a
+ * calm progress bar — while the WebGL context warms up. Designed to feel human
+ * and considered, not like a hacker-terminal cliché.
  */
+const BOOT_LINES = [
+  "Initializing WebGL context",
+  "Loading 3D scene geometry",
+  "Compiling shaders",
+  "Warming up the camera rig",
+  "Entering the narrative",
+];
+
 export function Preloader() {
   const setPreloaderDone = usePortfolio((s) => s.setPreloaderDone);
   const setLoaded = usePortfolio((s) => s.setLoaded);
   const preloaderDone = usePortfolio((s) => s.preloaderDone);
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [logged, setLogged] = useState<string[]>([]);
+  const [lineIdx, setLineIdx] = useState(0);
 
   useEffect(() => {
     let mounted = true;
     const start = performance.now();
-    const DURATION = 2600;
+    const DURATION = 2200;
     let raf = 0;
 
     const tick = (now: number) => {
       if (!mounted) return;
       const t = Math.min(1, (now - start) / DURATION);
       setProgress(t);
-      const skillsToShow = Math.floor(t * skills.length);
-      setLogged(skills.slice(0, skillsToShow).map((s) => s.name));
+      setLineIdx(Math.min(BOOT_LINES.length - 1, Math.floor(t * BOOT_LINES.length)));
       if (t < 1) {
         raf = requestAnimationFrame(tick);
       } else {
@@ -59,45 +66,46 @@ export function Preloader() {
     >
       {/* ambient glow */}
       <div
-        className="pointer-events-none absolute h-[40vh] w-[40vh] rounded-full opacity-30 blur-3xl"
+        className="pointer-events-none absolute h-[40vh] w-[40vh] rounded-full opacity-25 blur-3xl"
         style={{ background: palette.cyan }}
       />
 
-      <div className="relative w-full max-w-md px-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-cyan-400/70">
-          Compiling skillset
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">
-          {profile.name}
-        </h1>
-        <p className="mt-1 text-sm text-slate-400">{profile.role}</p>
-
-        {/* boot log */}
-        <div className="mt-6 h-36 overflow-hidden rounded-lg border border-cyan-400/15 bg-black/60 p-3 font-mono text-[11px] leading-relaxed text-emerald-300/90">
-          {logged.map((s, i) => (
-            <div key={s} className="flex items-center gap-2">
-              <span className="text-cyan-400/60">{"›"}</span>
-              <span className="text-slate-500">[{String(i + 1).padStart(2, "0")}/{skills.length}]</span>
-              <span>{s}</span>
-              <span className="ml-auto text-emerald-400/70">compiled ✓</span>
-            </div>
-          ))}
-          {progress < 1 && (
-            <div className="flex items-center gap-2 text-cyan-300">
-              <span className="inline-block h-3 w-2 animate-pulse bg-cyan-400" />
-              <span>linking modules…</span>
-            </div>
-          )}
+      <div className="relative flex w-full max-w-sm flex-col items-center px-6">
+        {/* portrait */}
+        <div className="relative mb-6 h-24 w-24 overflow-hidden rounded-full ring-2 ring-cyan-400/40">
+          <img
+            src="/brian-profile.png"
+            alt=""
+            className="h-full w-full object-cover"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 rounded-full"
+            style={{ boxShadow: "inset 0 0 30px rgba(4,6,10,0.5)" }}
+          />
         </div>
 
+        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-cyan-400/70">
+          {profile.githubHandle}
+        </p>
+        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-white">
+          {profile.name}
+        </h1>
+        <p className="mt-1 text-xs text-slate-400">{profile.role}</p>
+
+        {/* single calm status line */}
+        <p className="mt-7 flex items-center gap-2 font-mono text-[11px] text-cyan-300/80">
+          <span className="inline-block h-3 w-1.5 animate-pulse bg-cyan-400" />
+          {BOOT_LINES[lineIdx]}
+        </p>
+
         {/* progress */}
-        <div className="mt-4 h-1 w-full overflow-hidden rounded bg-white/5">
+        <div className="mt-3 h-0.5 w-full overflow-hidden rounded bg-white/5">
           <div
-            className="h-full rounded bg-gradient-to-r from-cyan-400 to-emerald-400 transition-[width]"
+            className="h-full rounded bg-gradient-to-r from-cyan-400 to-emerald-400 transition-[width] duration-150"
             style={{ width: `${progress * 100}%` }}
           />
         </div>
-        <p className="mt-2 text-right font-mono text-[10px] text-slate-500">
+        <p className="mt-1.5 font-mono text-[10px] text-slate-500">
           {Math.round(progress * 100)}%
         </p>
       </div>

@@ -16,39 +16,44 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Brian Mokwena — Full-Stack Developer & Political Tech Specialist",
   description:
-    "Brian Mokwena's 2026 immersive 3D portfolio. Full-Stack Web Developer & Political Tech Specialist specializing in React, Node.js, Supabase, and AI-assisted development. Architect of the ARRC secure digital platform.",
+    "Brian Mokwena ships production platforms in TypeScript, Python, and PostgreSQL — including the ARRC political platform and Infinity Legal ZA. Full-stack engineer specialising in political tech, legal tech, and AI-assisted delivery.",
   keywords: [
     "Brian Mokwena",
+    "Lehumo-Tech",
     "Full-Stack Developer",
     "Political Tech Specialist",
+    "TypeScript",
+    "Python",
+    "PostgreSQL",
     "React",
+    "Next.js",
     "Node.js",
     "Supabase",
-    "PostgreSQL",
-    "Lovable AI",
-    "Qwen 3.7",
     "Three.js",
     "React Three Fiber",
     "ARRC",
+    "Infinity Legal ZA",
+    "legal tech",
     "political web development",
     "AI integration",
     "FreeCodeCamp",
+    "Johannesburg",
   ],
   authors: [{ name: "Brian Mokwena" }],
   icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+    icon: "/brian-profile.png",
   },
   openGraph: {
     title: "Brian Mokwena — Full-Stack Developer & Political Tech Specialist",
     description:
-      "An immersive 3D scroll portfolio: code meets political strategy. React, Node, Supabase, AI workflows, and the ARRC platform.",
+      "Production platforms in TypeScript, Python, and PostgreSQL. Political tech, legal tech, and AI-assisted delivery — including the ARRC platform and Infinity Legal ZA.",
     siteName: "Brian Mokwena",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brian Mokwena — Political Tech Specialist",
-    description: "Immersive 3D portfolio at the intersection of code and political strategy.",
+    title: "Brian Mokwena — Full-Stack Developer & Political Tech Specialist",
+    description: "Political tech, legal tech, and AI-assisted delivery. ARRC + Infinity Legal ZA.",
   },
 };
 

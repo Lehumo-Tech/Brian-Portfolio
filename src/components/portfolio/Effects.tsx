@@ -10,8 +10,8 @@ import { usePortfolio } from "@/lib/scroll-store";
 export function Effects() {
   const quality = usePortfolio((s) => s.quality);
   if (quality === "low") return null;
-  const intensity = quality === "high" ? 0.9 : 0.6;
-  const luminanceThreshold = quality === "high" ? 0.2 : 0.35;
+  const intensity = quality === "high" ? 0.7 : 0.5;
+  const luminanceThreshold = quality === "high" ? 0.25 : 0.4;
   return (
     <EffectComposer multisampling={quality === "high" ? 4 : 0}>
       <Bloom

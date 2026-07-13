@@ -5,10 +5,13 @@ import { projects } from "@/lib/portfolio-data";
 import { palette } from "@/lib/scene-config";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ExternalLink, Code2 } from "lucide-react";
 
 const accentByZone: Record<string, string> = {
   arrc: palette.amber,
+  legal: palette.cyan,
+  scoi: palette.emerald,
+  cge: palette.teal,
   engine: palette.emerald,
   "ai-political": palette.magenta,
 };
@@ -74,13 +77,42 @@ export function HotspotModal() {
 
             {project.metric && (
               <div
-                className="mt-2 rounded-lg border p-3"
+                className="rounded-lg border p-3"
                 style={{ borderColor: `${accent}40`, background: `${accent}10` }}
               >
                 <p className="text-2xl font-bold" style={{ color: accent }}>
                   {project.metric.value}
                 </p>
                 <p className="text-xs text-slate-400">{project.metric.label}</p>
+              </div>
+            )}
+
+            {/* Live + Code links */}
+            {(project.liveUrl || project.repoUrl) && (
+              <div className="flex items-center gap-3 border-t border-white/10 pt-4">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold transition-colors"
+                    style={{ background: accent, color: "#04060a" }}
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    View live site
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5"
+                  >
+                    <Code2 className="h-4 w-4" />
+                    View code
+                  </a>
+                )}
               </div>
             )}
           </div>
