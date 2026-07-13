@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
 import ZAI from "z-ai-web-dev-sdk";
 import { db } from "@/lib/db";
+import { sendContactEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Contact terminal (Zone 5). Persists the message to Prisma and asks the LLM to
- * produce a short triage summary (intent + urgency) that Brian sees instantly.
+ * Contact terminal (Zone 5). Three things happen, each resilient on its own:
+ *  1. AI triage summary (best-effort — non-blocking on failure)
+ *  2. Persist to Prisma (source of truth — always succeeds if DB is up)
+ *  3. Forward to Brian's inbox at jaytmokwena@gmail.com (best-effort — skipped
+ *     if SMTP env vars aren't set, but the DB record is still saved)
  */
 export async function POST(req: Request) {
   try {
@@ -29,7 +33,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid email." }, { status: 400 });
     }
 
-    // Generate a concise AI triage summary (best-effort; non-blocking on failure).
+    // 1) Generate a concise AI triage summary (best-effort).
     let aiSummary: string | null = null;
     try {
       const zai = await ZAI.create();
@@ -52,13 +56,23 @@ export async function POST(req: Request) {
       console.error("[/api/contact] AI summary failed:", aiErr);
     }
 
+    // 2) Persist to the database (source of truth).
     const saved = await db.contactMessage.create({
       data: { name, email, company, intent, message, aiSummary },
+    });
+
+    // 3) Forward to Brian's inbox (best-effort — never fails the request).
+    const emailed = await sendContactEmail({
+      name, email, company, intent, message, aiSummary,
+    }).catch((e) => {
+      console.error("[/api/contact] email forward failed:", e);
+      return false;
     });
 
     return NextResponse.json({
       ok: true,
       id: saved.id,
+      emailed,
       aiSummary: aiSummary ?? "Thanks — Brian will respond shortly.",
     });
   } catch (err) {

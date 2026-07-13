@@ -30,8 +30,8 @@ export function ContactTerminal() {
       if (!res.ok) throw new Error("Request failed");
       const data = await res.json();
       toast({
-        title: "Transmission received",
-        description: data.aiSummary || "Brian will respond shortly.",
+        title: data.emailed ? "Transmission sent — Brian will be in touch" : "Transmission received",
+        description: data.aiSummary || "Thanks — Brian will respond shortly.",
       });
       setForm({ name: "", email: "", company: "", intent: "Engineering role", message: "" });
     } catch {

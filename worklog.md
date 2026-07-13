@@ -75,3 +75,21 @@ Work Log:
 Stage Summary:
 - 3 user asks delivered: (1) mobile-friendly across hero/contact/AI/nav with safe-area + mobile bottom nav; (2) GSAP ScrollTrigger now actually drives the 3D camera (was previously unused) for optimum scroll choreography; (3) Open-Generative-AI skill installed + its generative-AI approach applied via 5 AI-generated ambient zone textures integrated as depth backdrops.
 - Lint clean; no console/hydration errors; 5 textures in public/textures/. Dev server healthy on :3000.
+
+---
+Task ID: 20
+Agent: orchestrator (main)
+Task: Email contact-form submissions to jaytmokwena@gmail.com + explain how to get the API key.
+
+Work Log:
+- Installed nodemailer@9.0.3 + @types/nodemailer.
+- Created src/lib/email.ts: Gmail SMTP transporter (lazy singleton), sendContactEmail() that forwards submissions to jaytmokwena@gmail.com with a styled HTML email + plain-text fallback. replyTo set to the visitor's email so Brian can hit "reply" directly. Gracefully skips (returns false) if SMTP_USER/SMTP_PASS env vars aren't set — the DB save still succeeds so no message is ever lost.
+- Updated /api/contact route: now does 3 resilient steps — (1) AI triage summary, (2) Prisma save (source of truth), (3) email forward (best-effort, never fails the request). Response now includes `emailed: boolean`.
+- Updated ContactTerminal toast: "Transmission sent — Brian will be in touch" when emailed=true, else "Transmission received".
+- Updated portfolio-data.ts: socials.email → mailto:jaytmokwena@gmail.com (footer + contact links now point to the real address).
+- Updated .env with SMTP_USER / SMTP_PASS / CONTACT_DEST_EMAIL (SMTP_PASS left blank for the user to fill). Created .env.example documenting how to get the Gmail App Password.
+- Tested via curl: POST /api/contact returns {"ok":true,"emailed":false,"aiSummary":"..."} — correctly skips email when SMTP_PASS empty, saves to DB. Lint clean.
+
+Stage Summary:
+- Contact form now forwards to jaytmokwena@gmail.com via Gmail SMTP once the user adds a Gmail App Password to .env (SMTP_PASS). Until then, submissions are saved to the database (no data loss) and the toast reads "Transmission received".
+- The "API key" the user asked about = a Gmail App Password (16 chars) from https://myaccount.google.com/apppasswords (requires 2-Step Verification first). Full steps documented in .env.example.

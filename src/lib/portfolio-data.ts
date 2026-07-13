@@ -42,7 +42,7 @@ export const profile = {
   socials: {
     github: "https://github.com/Lehumo-Tech",
     linkedin: "https://www.linkedin.com/in/brianmokwena",
-    email: "mailto:brian@mokwena.dev",
+    email: "mailto:jaytmokwena@gmail.com",
   },
 } as const;
 
