@@ -41,7 +41,7 @@ export function ContactTerminal() {
     }
   };
 
-  const field = "w-full rounded-md border border-emerald-400/30 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-50 placeholder:text-emerald-300/40 outline-none focus:border-emerald-400/70 focus:ring-1 focus:ring-emerald-400/40 backdrop-blur-sm";
+  const field = "w-full rounded-md border border-emerald-400/30 bg-emerald-950/30 px-3 py-2.5 text-base text-emerald-50 placeholder:text-emerald-300/40 outline-none focus:border-emerald-400/70 focus:ring-1 focus:ring-emerald-400/40 backdrop-blur-sm";
 
   return (
     <form

@@ -46,21 +46,21 @@ export function OverlayLayer() {
     <div className="pointer-events-none fixed inset-0 z-10" aria-hidden={false}>
       {/* Zone 1 — Genesis (hero with portrait) */}
       <ZoneSection index={0} onRef={register(0)} accent={palette.cyan}>
-        <div className="grid w-full max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+        <div className="grid w-full max-w-5xl grid-cols-1 items-center gap-6 sm:gap-10 md:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-cyan-300/80">
               {zoneContent[0].kicker}
             </p>
-            <h1 className="mt-4 text-balance text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl md:text-7xl">
+            <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl">
               {profile.name}
             </h1>
-            <p className="mt-3 text-base font-medium text-cyan-200/90 sm:text-lg">
+            <p className="mt-2.5 text-sm font-medium text-cyan-200/90 sm:text-base md:text-lg">
               {profile.role}
             </p>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-slate-300/85 sm:text-base">
+            <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-slate-300/85 sm:text-[15px] md:text-base">
               {zoneContent[0].body}
             </p>
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="FreeCodeCamp certifications">
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="FreeCodeCamp certifications">
               {certifications.map((c) => (
                 <li
                   key={c.name}
@@ -77,7 +77,7 @@ export function OverlayLayer() {
           </div>
 
           {/* Portrait — the human anchor */}
-          <div className="relative mx-auto w-full max-w-xs md:max-w-none">
+          <div className="relative mx-auto w-full max-w-[200px] sm:max-w-xs md:max-w-none">
             <div
               className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-cyan-400/25 shadow-2xl"
               style={{ boxShadow: "0 0 60px -15px rgba(34,211,238,0.4)" }}
@@ -290,7 +290,7 @@ function ZoneSection({
       ref={onRef}
       data-zone={index}
       aria-label={zoneContent[index].title}
-      className="pointer-events-none absolute inset-0 flex flex-col justify-center px-6 opacity-0 sm:px-10 md:px-16"
+      className="pointer-events-none absolute inset-0 flex flex-col justify-center overflow-y-auto px-5 py-20 opacity-0 sm:px-10 sm:py-16 md:px-16"
       style={{ opacity: 0 }}
     >
       <div className={`flex max-w-5xl flex-col ${justify}`}>

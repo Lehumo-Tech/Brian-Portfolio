@@ -35,7 +35,10 @@ export function Navbar() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-30">
-      <div className="pointer-events-auto flex items-center justify-between px-5 py-4 sm:px-8">
+      <div
+        className="pointer-events-auto flex items-center justify-between px-5 py-4 sm:px-8"
+        style={{ paddingTop: "max(1rem, env(safe-area-inset-top))" }}
+      >
         {/* brand */}
         <button
           onClick={() => scrollToZone(0)}
@@ -91,6 +94,37 @@ export function Navbar() {
           style={{ width: `${progress * 100}%` }}
         />
       </div>
+
+      {/* Mobile-only compact zone indicator (bottom) — the top nav is hidden on
+          small screens, so this gives mobile users a way to jump between zones.
+          Hidden at the terminal zone so it never covers the contact form. */}
+      <nav
+        aria-hidden={activeZone === 4}
+        className={`pointer-events-auto fixed inset-x-0 bottom-0 z-30 flex items-center justify-center gap-1 border-t border-white/10 bg-black/70 px-2 py-2 backdrop-blur-md transition-opacity duration-300 md:hidden ${
+          activeZone === 4 ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+        aria-label="Zone navigation (mobile)"
+        style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+      >
+        {zoneLabels.map((label, i) => (
+          <button
+            key={label}
+            onClick={() => scrollToZone(i)}
+            className="flex flex-1 flex-col items-center gap-1 rounded-md py-1 transition-colors"
+            aria-label={`Go to ${label} zone`}
+            aria-current={activeZone === i}
+          >
+            <span
+              className={`h-1 rounded-full transition-all ${
+                activeZone === i ? "w-7 bg-cyan-300" : "w-4 bg-slate-600"
+              }`}
+            />
+            <span className={`text-[9px] uppercase tracking-wider transition-colors ${activeZone === i ? "text-cyan-200" : "text-slate-500"}`}>
+              {label}
+            </span>
+          </button>
+        ))}
+      </nav>
     </header>
   );
 }

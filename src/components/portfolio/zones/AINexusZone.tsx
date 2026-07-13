@@ -2,6 +2,7 @@
 
 import { useZoneFrame, zoneAnchor } from "../three/useZone";
 import { Hotspot } from "../three/Hotspot";
+import { ZoneBackdrop } from "../three/ZoneBackdrop";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { palette } from "@/lib/scene-config";
@@ -120,6 +121,8 @@ export function AINexusZone() {
 
   return (
     <group ref={groupRef} position={zoneAnchor(3)}>
+      {/* Generative ambient backdrop (AI-generated neural-network texture) */}
+      <ZoneBackdrop zoneIndex={3} texturePath="/textures/nexus.png" size={[36, 20]} position={[0, 0, -9]} opacity={0.45} />
       <points ref={nodeRef}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[nodePositions.current, 3]} />

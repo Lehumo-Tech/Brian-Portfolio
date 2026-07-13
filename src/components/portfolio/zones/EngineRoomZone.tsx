@@ -2,6 +2,7 @@
 
 import { useZoneFrame, zoneAnchor } from "../three/useZone";
 import { Hotspot } from "../three/Hotspot";
+import { ZoneBackdrop } from "../three/ZoneBackdrop";
 import { Html } from "@react-three/drei";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -75,6 +76,8 @@ export function EngineRoomZone() {
 
   return (
     <group ref={groupRef} position={zoneAnchor(2)}>
+      {/* Generative ambient backdrop (AI-generated cyberpunk server-room texture) */}
+      <ZoneBackdrop zoneIndex={2} texturePath="/textures/engine.png" size={[36, 20]} position={[0, 0, -9]} opacity={0.4} />
       {/* Server racks */}
       {rackLayout.map((r, i) => (
         <Rack key={i} {...r} delay={i * 0.3} />

@@ -63,9 +63,10 @@ export function AssistantChat() {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-40 flex h-[min(560px,80vh)] w-[min(380px,92vw)] flex-col overflow-hidden rounded-2xl border border-pink-400/30 bg-black/80 shadow-2xl backdrop-blur-xl"
+      className="fixed bottom-0 right-0 z-40 flex h-[100dvh] w-full flex-col overflow-hidden border border-pink-400/30 bg-black/85 shadow-2xl backdrop-blur-xl sm:bottom-4 sm:right-4 sm:h-[min(560px,80vh)] sm:w-[min(380px,92vw)] sm:rounded-2xl"
       role="dialog"
       aria-label="AI assistant"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {/* header */}
       <div className="flex items-center gap-2 border-b border-pink-400/20 bg-pink-950/30 px-4 py-3">

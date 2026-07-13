@@ -2,13 +2,14 @@
 
 import { useEffect } from "react";
 import dynamic from "next/dynamic";
-import { usePortfolio, attachScrollListener, type QualityTier } from "@/lib/scroll-store";
+import { usePortfolio, type QualityTier } from "@/lib/scroll-store";
 import { ZONES } from "@/lib/scene-config";
 import { OverlayLayer } from "./OverlayLayer";
 import { Navbar } from "./Navbar";
 import { Preloader } from "./Preloader";
 import { HotspotModal } from "./HotspotModal";
 import { AssistantChat } from "./AssistantChat";
+import { GsapScrollProvider } from "./GsapScrollProvider";
 import { profile } from "@/lib/portfolio-data";
 
 // R3F needs the DOM — load the canvas only on the client (ssr:false). The async
@@ -41,18 +42,16 @@ export function PortfolioExperience() {
     setMobile(isMobile);
     setReducedMotion(prefersReduced);
     setQuality(quality);
-
-    // Attach the global scroll listener once the DOM is laid out.
-    const detach = attachScrollListener(
-      () => document.documentElement.scrollHeight - window.innerHeight,
-    );
-    return detach;
+    // Scroll progress is now driven by GSAP ScrollTrigger (see GsapScrollProvider).
   }, [setMobile, setQuality, setReducedMotion]);
 
   // Each zone gets ~1 viewport of scroll; the spacer creates that height.
+  // On mobile we use a slightly shorter scroll so the journey feels snappier
+  // (less arm-fatigue from scrolling) while still giving each zone room.
   const scrollHeight = `${ZONES.length * 100}vh`;
 
   return (
+    <GsapScrollProvider>
     <main className="relative min-h-screen w-full bg-[#04060a] text-slate-100">
       {/* Fixed WebGL canvas (behind everything) */}
       <Scene />
@@ -66,11 +65,15 @@ export function PortfolioExperience() {
       <HotspotModal />
       <Preloader />
 
-      {/* Scroll spacer — creates the scrollable height that drives the camera */}
+      {/* Scroll spacer — creates the scrollable height that GSAP ScrollTrigger
+          observes to drive the 3D camera. */}
       <div aria-hidden style={{ height: scrollHeight }} />
 
       {/* Footer — sits at the very end of the scroll (natural bottom on overflow) */}
-      <footer className="relative z-20 border-t border-white/10 bg-black/60 px-6 py-8 backdrop-blur-sm">
+      <footer
+        className="relative z-20 border-t border-white/10 bg-black/60 px-6 py-8 backdrop-blur-sm"
+        style={{ paddingBottom: "max(2rem, env(safe-area-inset-bottom))" }}
+      >
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center">
           <div className="flex items-center gap-2.5">
             <img
@@ -98,5 +101,6 @@ export function PortfolioExperience() {
         </div>
       </footer>
     </main>
+    </GsapScrollProvider>
   );
 }

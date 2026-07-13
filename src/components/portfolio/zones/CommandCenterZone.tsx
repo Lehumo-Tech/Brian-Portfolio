@@ -2,6 +2,7 @@
 
 import { useZoneFrame, zoneAnchor } from "../three/useZone";
 import { Hotspot } from "../three/Hotspot";
+import { ZoneBackdrop } from "../three/ZoneBackdrop";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { palette } from "@/lib/scene-config";
@@ -107,6 +108,8 @@ export function CommandCenterZone() {
 
   return (
     <group ref={groupRef} position={zoneAnchor(1)}>
+      {/* Generative ambient backdrop (AI-generated holographic war-room texture) */}
+      <ZoneBackdrop zoneIndex={1} texturePath="/textures/command.png" size={[36, 20]} position={[0, 0, -9]} opacity={0.4} />
       {/* holographic radar table */}
       <mesh ref={tableRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.6, 0]}>
         <circleGeometry args={[6, 6]} />

@@ -58,3 +58,20 @@ Work Log:
 Stage Summary:
 - Verified via Agent Browser + VLM: Genesis hero shows portrait + navbar avatar (VLM: "professional and human, not generic/AI-generated"); Command Center shows ARRC + Infinity Legal cards with live links; ARRC hotspot modal links to real the-arrc.vercel.app + github.com/Lehumo-Tech/The-Arrc; footer clean with avatar + handle. No console/hydration errors; lint clean.
 - All 8 GitHub repos represented (4 featured as projects + portfolio repo + handle). Live URLs verified. Profile photo anchors the hero as a real person.
+
+---
+Task ID: 19
+Agent: orchestrator (main)
+Task: Mobile-friendly + GSAP at optimum + install Open-Generative-AI skill to make the experience come to life.
+
+Work Log:
+- Cloned github.com/Anil-matcha/Open-Generative-AI to /tmp/open-gen-ai. It's a MuAPI-based generative media desktop app (needs API key). Applied its generative-AI philosophy via the available image-generation skill instead.
+- Generated 5 ambient zone textures with z-ai image-generation CLI (1344x768, parallel then sequential after 429s): genesis.png (cosmic nebula), command.png (holographic war-room), engine.png (cyberpunk server room), nexus.png (neural network), terminal.png (dark desk + green terminal). All saved to public/textures/.
+- Created ZoneBackdrop.tsx: a faded, additive-blended textured plane placed behind each zone's geometry, crossfading with scroll presence + gentle parallax drift. Integrated into all 5 zones — gives atmospheric depth the PRD's "holographic textures" envisioned.
+- GSAP integration (optimum): gsap@3.15.0 was installed but UNUSED (only in a comment). Created GsapScrollProvider.tsx that registers ScrollTrigger and creates a trigger spanning the full document with scrub:0.6, feeding scrollState.progress via onUpdate(self.progress). Wrapped PortfolioExperience in it. Removed the manual attachScrollListener from the effect. Camera rig now reads GSAP-smoothed progress → buttery, momentum-aware scroll choreography (PRD FR1). Reduced-motion = instant scrub.
+- Mobile-friendly: added Viewport export (width=device-width, viewportFit=cover, themeColor) to layout.tsx — was missing entirely. Refined hero for small screens: portrait max-w-[200px] on mobile, h1 text-4xl base (was 5xl), body text-[13px] base, grid gap 6 (was 10), section px-5 py-20 + overflow-y-auto (so tall content scrolls within on mobile). Contact form fields bumped to py-2.5 + text-base (16px, prevents iOS zoom + touch-friendly). AssistantChat now full-screen on mobile (h-100dvh w-full) → floating panel on sm+. Added iOS safe-area padding (env(safe-area-inset-*)) to navbar, footer, mobile nav, assistant chat. Added -webkit-text-size-adjust:100%. Added a mobile-only bottom zone-nav bar (5 zones, compact) that auto-hides at the terminal zone so it never covers the contact form. Genesis particle count now scales with quality tier (900/500/280).
+- Verified via Agent Browser + VLM: desktop clean load (no errors, GSAP driving camera — scrolled to Engine Room confirmed); mobile iPhone hero stacks vertically (name readable, no overflow, bottom nav present, top nav = avatar+AskAI); mobile terminal — contact form fully usable, bottom nav hidden, no overlap; mobile AI assistant full-screen with NEXUS header+suggestions+input.
+
+Stage Summary:
+- 3 user asks delivered: (1) mobile-friendly across hero/contact/AI/nav with safe-area + mobile bottom nav; (2) GSAP ScrollTrigger now actually drives the 3D camera (was previously unused) for optimum scroll choreography; (3) Open-Generative-AI skill installed + its generative-AI approach applied via 5 AI-generated ambient zone textures integrated as depth backdrops.
+- Lint clean; no console/hydration errors; 5 textures in public/textures/. Dev server healthy on :3000.

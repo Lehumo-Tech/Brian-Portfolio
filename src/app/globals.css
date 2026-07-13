@@ -127,10 +127,23 @@ body {
   background-color: #04060a;
   color: #e6f7ff;
   overscroll-behavior: none;
+  /* iOS safe-area awareness */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 html {
   scroll-behavior: auto;
+  /* Prevent text size adjust on orientation change (iOS) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Use 100dvh on mobile so the viewport adjusts with browser chrome */
+@supports (height: 100dvh) {
+  .h-screen-dvh {
+    height: 100dvh;
+  }
 }
 
 /* Custom scrollbar (cyberpunk) */

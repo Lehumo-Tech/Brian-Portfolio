@@ -52,19 +52,23 @@ export const usePortfolio = create<PortfolioState>((set) => ({
 }));
 
 /**
- * Mutable, render-free scroll progress. Updated by a single window scroll
- * listener; read every animation frame by the camera rig and zone animations.
+ * Mutable, render-free scroll progress. Now driven by GSAP ScrollTrigger
+ * (see GsapScrollProvider) for optimum, momentum-aware scrubbing — read every
+ * animation frame by the camera rig and zone animations.
  */
 export const scrollState = {
-  /** raw scroll progress 0..1 */
+  /** raw scroll progress 0..1 (GSAP-smoothed via ScrollTrigger scrub) */
   progress: 0,
-  /** smoothed progress (lerped toward raw each frame) */
+  /** secondary cinematic lerp (lerped toward `progress` each frame by CameraRig) */
   smooth: 0,
-  /** velocity for parallax effects */
+  /** velocity for parallax effects (from GSAP getVelocity) */
   velocity: 0,
 };
 
-/** Attach the global scroll listener. Returns a cleanup function. */
+/**
+ * Legacy fallback scroll listener — only used if GSAP ScrollTrigger is not
+ * available. Kept so the experience degrades gracefully. Returns a cleanup fn.
+ */
 export function attachScrollListener(getScrollLength: () => number) {
   const onScroll = () => {
     const max = getScrollLength();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useZoneFrame, zoneAnchor } from "../three/useZone";
+import { ZoneBackdrop } from "../three/ZoneBackdrop";
 import { useRef } from "react";
 import * as THREE from "three";
 import { palette } from "@/lib/scene-config";
@@ -33,6 +34,8 @@ export function TerminalZone() {
 
   return (
     <group ref={groupRef} position={zoneAnchor(4)}>
+      {/* Generative ambient backdrop (AI-generated terminal-desk texture) */}
+      <ZoneBackdrop zoneIndex={4} texturePath="/textures/terminal.png" size={[36, 20]} position={[0, 0, -9]} opacity={0.4} />
       {/* desk surface */}
       <mesh position={[0, -1.4, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <boxGeometry args={[9, 5, 0.2]} />

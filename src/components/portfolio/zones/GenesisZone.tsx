@@ -1,10 +1,12 @@
 "use client";
 
 import { useZoneFrame, zoneAnchor } from "../three/useZone";
+import { ZoneBackdrop } from "../three/ZoneBackdrop";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { palette } from "@/lib/scene-config";
 import { certifications } from "@/lib/portfolio-data";
+import { usePortfolio } from "@/lib/scroll-store";
 
 /**
  * Zone 1 — Genesis.
@@ -17,10 +19,11 @@ export function GenesisZone() {
   const wireRef = useRef<THREE.LineSegments>(null);
   const matRef = useRef<THREE.MeshStandardMaterial>(null);
   const pointsRef = useRef<THREE.Points>(null);
+  const quality = usePortfolio((s) => s.quality);
 
   // Particle field: starts on a shell, converges toward the monolith as the
-  // user scrolls into the zone.
-  const COUNT = 900;
+  // user scrolls into the zone. Count scales with device tier for mobile perf.
+  const COUNT = quality === "high" ? 900 : quality === "medium" ? 500 : 280;
   const { positions, basePos, targetPos } = useMemo(() => {
     const positions = new Float32Array(COUNT * 3);
     const basePos = new Float32Array(COUNT * 3);
@@ -89,6 +92,8 @@ export function GenesisZone() {
 
   return (
     <group ref={groupRef} position={zoneAnchor(0)}>
+      {/* Generative ambient backdrop (AI-generated nebula texture) */}
+      <ZoneBackdrop zoneIndex={0} texturePath="/textures/genesis.png" size={[40, 22]} position={[0, 0, -8]} opacity={0.35} />
       {/* Monolith core */}
       <mesh ref={monolithRef}>
         <boxGeometry args={[1.2, 7, 0.4]} />
