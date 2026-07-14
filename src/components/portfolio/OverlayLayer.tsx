@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Sparkles } from "lucide-react";
 import { scrollState } from "@/lib/scroll-store";
 import { ZONES, zoneFade } from "@/lib/scene-config";
 import { zones as zoneContent, profile, skills, certifications, projects } from "@/lib/portfolio-data";
@@ -46,41 +47,62 @@ export function OverlayLayer() {
     <div className="pointer-events-none fixed inset-0 z-10" aria-hidden={false}>
       {/* Zone 1 — Genesis (hero with portrait) */}
       <ZoneSection index={0} onRef={register(0)} accent={palette.cyan}>
-        <div className="grid w-full max-w-5xl grid-cols-1 items-center gap-6 sm:gap-10 md:grid-cols-[1.3fr_1fr]">
+        <div className="grid w-full max-w-5xl grid-cols-1 items-center gap-6 sm:gap-10 md:grid-cols-[1.25fr_1fr]">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-cyan-300/80">
-              {zoneContent[0].kicker}
+            <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-cyan-300/70 sm:text-[11px]">
+              {profile.location} · {profile.availability.split("—")[0].trim()}
             </p>
-            <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl">
+            <h1 className="mt-3 text-balance text-5xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl md:text-7xl">
               {profile.name}
             </h1>
-            <p className="mt-2.5 text-sm font-medium text-cyan-200/90 sm:text-base md:text-lg">
+            <p className="mt-3 text-base font-semibold text-cyan-200 sm:text-lg md:text-xl">
               {profile.role}
             </p>
-            <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-slate-300/85 sm:text-[15px] md:text-base">
-              {zoneContent[0].body}
+            <p className="mt-5 max-w-lg text-[13px] leading-[1.7] text-slate-200/90 sm:text-sm md:text-[15px]">
+              I ship production platforms in TypeScript, Python &amp; PostgreSQL — including the ARRC political
+              platform and Infinity Legal ZA. 900+ hours of FreeCodeCamp behind me, real systems in production.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="FreeCodeCamp certifications">
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="FreeCodeCamp certifications">
               {certifications.map((c) => (
                 <li
                   key={c.name}
-                  className="rounded-full border border-cyan-400/25 bg-cyan-400/5 px-3 py-1.5 text-[11px] text-cyan-100/85 backdrop-blur-sm"
+                  className="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-[11px] font-medium text-cyan-100/90 backdrop-blur-sm"
                 >
-                  {c.name} <span className="text-cyan-300/50">· {c.hours}h</span>
+                  {c.name}
                 </li>
               ))}
             </ul>
-            <div className="mt-9 flex items-center gap-2.5 text-cyan-200/60">
-              <span className="inline-block h-8 w-px animate-pulse bg-cyan-400/50" />
-              <span className="text-sm">Scroll to enter the narrative</span>
-            </div>
+            {/* scroll cue — a real, visible animated nudge */}
+            <a
+              href="#scroll"
+              onClick={(e) => {
+                e.preventDefault();
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                window.scrollTo({ top: max * 0.2, behavior: "smooth" });
+              }}
+              className="pointer-events-auto mt-9 inline-flex items-center gap-2.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2.5 text-sm font-medium text-cyan-100 backdrop-blur-sm transition-all hover:border-cyan-400/70 hover:bg-cyan-400/20"
+            >
+              <span className="flex h-5 w-5 items-center justify-center">
+                <span className="flex h-2 w-3 justify-center rounded-sm border-b-2 border-l-2 border-r-2 border-cyan-300/80 pt-0.5">
+                  <span className="h-1 w-0.5 animate-bounce rounded-full bg-cyan-300" />
+                </span>
+              </span>
+              Scroll to enter the narrative
+            </a>
           </div>
 
-          {/* Portrait — the human anchor */}
-          <div className="relative mx-auto w-full max-w-[200px] sm:max-w-xs md:max-w-none">
+          {/* Portrait — soft-glow, melts into the scene (no harsh border) */}
+          <div className="relative mx-auto w-full max-w-[220px] sm:max-w-[280px] md:max-w-none">
+            {/* ambient halo behind the portrait, zone-coloured (subtle) */}
             <div
-              className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-cyan-400/25 shadow-2xl"
-              style={{ boxShadow: "0 0 60px -15px rgba(34,211,238,0.4)" }}
+              className="pointer-events-none absolute -inset-8 rounded-full opacity-40 blur-3xl"
+              style={{ background: "radial-gradient(circle at 50% 40%, rgba(34,211,238,0.4), transparent 65%)" }}
+            />
+            <div
+              className="relative aspect-[4/5] overflow-hidden rounded-[16px]"
+              style={{
+                boxShadow: "0 24px 70px -24px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.05)",
+              }}
             >
               <img
                 src="/brian-profile.png"
@@ -88,38 +110,32 @@ export function OverlayLayer() {
                 className="h-full w-full object-cover"
                 loading="eager"
               />
-              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
-              {/* subtle scanline / holographic tint */}
+              {/* softer, longer bottom fade so the portrait dissolves into the scene */}
               <div
-                className="pointer-events-none absolute inset-0 rounded-2xl"
-                style={{ background: "linear-gradient(180deg, transparent 60%, rgba(4,6,10,0.55) 100%)" }}
+                className="pointer-events-none absolute inset-0"
+                style={{ background: "linear-gradient(180deg, transparent 45%, rgba(4,6,10,0.5) 78%, rgba(4,6,10,0.95) 100%)" }}
               />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-200/80">
-                  {profile.githubHandle}
-                </span>
-                <span className="flex items-center gap-1.5 text-[10px] text-emerald-300/80">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              {/* status chip floating on the fade */}
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2">
+                <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-black/50 px-3 py-1 text-[10px] font-medium text-emerald-200 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
                   Available Q1 2026
                 </span>
               </div>
             </div>
-            {/* floating accent corners */}
-            <span className="pointer-events-none absolute -left-2 -top-2 h-6 w-6 border-l-2 border-t-2 border-cyan-400/60" />
-            <span className="pointer-events-none absolute -bottom-2 -right-2 h-6 w-6 border-b-2 border-r-2 border-cyan-400/60" />
           </div>
         </div>
       </ZoneSection>
 
       {/* Zone 2 — Command Center */}
       <ZoneSection index={1} onRef={register(1)} accent={palette.amber} align="left">
-        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-amber-300/80">
+        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-amber-300/75 sm:text-[11px]">
           {zoneContent[1].kicker}
         </p>
-        <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
+        <h2 className="mt-3 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl md:text-6xl">
           {zoneContent[1].title}
         </h2>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300/85 sm:text-base">
+        <p className="mt-5 max-w-xl text-[13px] leading-[1.7] text-slate-200/90 sm:text-sm md:text-[15px]">
           {zoneContent[1].body}
         </p>
 
@@ -127,20 +143,21 @@ export function OverlayLayer() {
           <ProjectCard project={projects[0]} accent={palette.amber} />
           <ProjectCard project={projects[1]} accent={palette.cyan} />
         </div>
-        <p className="mt-4 text-xs text-amber-300/60">
-          Tap the glowing ARRC node in the war room for full details — or open the live sites below.
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/5 px-3 py-1.5 text-[11px] text-amber-200/85 backdrop-blur-sm">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
+          Tap the glowing ARRC node in the war room for full details — or open the live sites above.
         </p>
       </ZoneSection>
 
       {/* Zone 3 — Engine Room */}
       <ZoneSection index={2} onRef={register(2)} accent={palette.emerald} align="right">
-        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-emerald-300/80">
+        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-emerald-300/75 sm:text-[11px]">
           {zoneContent[2].kicker}
         </p>
-        <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
+        <h2 className="mt-3 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl md:text-6xl">
           {zoneContent[2].title}
         </h2>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300/85 sm:text-base">
+        <p className="mt-5 max-w-xl text-[13px] leading-[1.7] text-slate-200/90 sm:text-sm md:text-[15px]">
           {zoneContent[2].body}
         </p>
         <ul className="mt-7 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-3" aria-label="Technical skills">
@@ -167,31 +184,31 @@ export function OverlayLayer() {
 
       {/* Zone 4 — AI Nexus */}
       <ZoneSection index={3} onRef={register(3)} accent={palette.magenta} align="left">
-        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-pink-300/80">
+        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-pink-300/75 sm:text-[11px]">
           {zoneContent[3].kicker}
         </p>
-        <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
+        <h2 className="mt-3 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl md:text-6xl">
           {zoneContent[3].title}
         </h2>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300/85 sm:text-base">
+        <p className="mt-5 max-w-xl text-[13px] leading-[1.7] text-slate-200/90 sm:text-sm md:text-[15px]">
           {zoneContent[3].body}
         </p>
         <ProjectCard project={projects[4]} accent={palette.magenta} />
-        <p className="mt-5 text-sm text-pink-200/70">
-          Try it now — the <span className="font-semibold">Ask AI</span> button (top right) opens NEXUS, a
-          concierge grounded in this resume.
+        <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-pink-400/25 bg-pink-400/5 px-3 py-1.5 text-[11px] text-pink-200/85 backdrop-blur-sm">
+          <Sparkles className="h-3 w-3" />
+          Try it now — the <span className="font-semibold">Ask AI</span> button (top right) opens NEXUS, grounded in this resume.
         </p>
       </ZoneSection>
 
       {/* Zone 5 — Terminal */}
       <ZoneSection index={4} onRef={register(4)} accent={palette.emerald} align="center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-emerald-300/80">
+        <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-emerald-300/75 sm:text-[11px]">
           {zoneContent[4].kicker}
         </p>
-        <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
+        <h2 className="mt-3 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl md:text-6xl">
           {zoneContent[4].title}
         </h2>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300/85 sm:text-base">
+        <p className="mt-5 max-w-xl text-[13px] leading-[1.7] text-slate-200/90 sm:text-sm md:text-[15px]">
           {zoneContent[4].body}
         </p>
         <ContactTerminal />

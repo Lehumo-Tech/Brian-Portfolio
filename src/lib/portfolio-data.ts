@@ -198,6 +198,6 @@ export const zones: ZoneContent[] = [
     kicker: "05 — Terminal",
     title: "Let's build something that lasts",
     body:
-      "If you're hiring for a senior engineering role, commissioning a political-tech platform, or want to talk AI-assisted delivery — leave a message. I read every one and reply within a day.",
+      "Hiring for a senior engineering role? Commissioning a political-tech platform? Or just want to talk AI-assisted delivery? Whatever it is — start the conversation below.",
   },
 ];

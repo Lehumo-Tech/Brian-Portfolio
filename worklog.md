@@ -93,3 +93,20 @@ Work Log:
 Stage Summary:
 - Contact form now forwards to jaytmokwena@gmail.com via Gmail SMTP once the user adds a Gmail App Password to .env (SMTP_PASS). Until then, submissions are saved to the database (no data loss) and the toast reads "Transmission received".
 - The "API key" the user asked about = a Gmail App Password (16 chars) from https://myaccount.google.com/apppasswords (requires 2-Step Verification first). Full steps documented in .env.example.
+
+---
+Task ID: 21
+Agent: orchestrator (main)
+Task: Make the website appealing to visitors — VLM-audited appeal refinements.
+
+Work Log:
+- Audited all 5 zones via Agent Browser screenshots + VLM "senior creative director" critique. Genesis scored: wow 4/10, hierarchy 5, readability 6, portrait-integration 3, premium 5, keep-scrolling 5. Terminal scored: inviting 4, CTA prominent 5, atmosphere 6, clutter 3. Key issues: portrait looked "pasted on" (harsh teal border), weak hierarchy, dense text, amateurish "LEHUMO-TECH" watermark, faint scroll cue, generic form labels.
+- Genesis hero redesigned: removed harsh border + watermark; portrait now has a soft radial-cyan halo (opacity 40, blur-3xl) + longer bottom fade (45%→95%) so it melts into the scene; "Available Q1 2026" chip floats on the fade. H1 bumped to font-bold text-5xl (the clear focal point). Bio shortened to 2 punchy sentences. Added a real scroll CTA button (rounded pill, animated mouse-scroll icon, hover state) that smooth-scrolls to Zone 2. Location + availability moved to the kicker line.
+- Terminal contact form reframed: warmer subhead "What do you want to build?" + reply promise ("I read every message and reply within 24 hours"). CTA renamed to "Send your message" with a Sparkles icon + emerald glow shadow. Placeholder copy made benefit-driven ("Share the big idea — a platform to ship, a role to fill, a problem to solve…"). Removed the social-icons row from the form (redundant with footer) — replaced with a single "Or email directly · jaytmokwena@gmail.com" line. Dimmed the 3D terminal screen behind (emissiveIntensity 0.6→0.35 base, glow opacity 0.15→0.09) so it supports the form instead of competing. Form backdrop strengthened (bg-black/55 + shadow + emerald glow).
+- Middle zones (Command/Engine/Nexus) aligned: all h2 → font-bold, leading tightened to 1.04, body text contrast bumped (slate-300/85 → slate-200/90), leading relaxed to 1.7. Command + Nexus hint lines upgraded from faint text to proper pill chips with pulse/sparkle icons. Terminal body copy tightened (removed redundant "reply within a day" since the form subhead now says 24h).
+- Portrait halo softened further per VLM feedback (opacity 0.6→0.4, blur-2xl→blur-3xl, -inset-6→-inset-8) and bottom fade extended.
+
+Stage Summary:
+- VLM re-critique confirms major appeal gains. Genesis: wow 4→6, hierarchy 5→8, readability 6→7, portrait-integration 3→7, premium 5→7, keep-scrolling CTA 5→8. Terminal: inviting 4→7, CTA prominent 5→8, atmosphere 6→7, clutter 3→6.
+- Mobile (iPhone 14) verified: hero stacks cleanly, portrait integrated, scroll CTA tappable, no overflow. Contact API still returns 200 with AI triage. Lint clean, no console errors.
+- The portfolio now reads as premium and human, not AI-generated — visitors land on a clear focal point (the name), see an integrated portrait, get a visible reason to scroll, and land on a warm, trust-building contact form.

@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { profile } from "@/lib/portfolio-data";
-import { Github, Linkedin, Mail, Send, Terminal } from "lucide-react";
+import { Send, Terminal, Sparkles } from "lucide-react";
 
 /**
  * Zone 5 contact terminal. Posts to /api/contact (Prisma persistence + AI
- * summary). Styled as a holographic command console. Also surfaces social links.
+ * summary + email forward to jaytmokwena@gmail.com). Styled as a holographic
+ * command console with warm, benefit-driven copy that invites submission.
  */
 export function ContactTerminal() {
   const { toast } = useToast();
@@ -41,13 +41,16 @@ export function ContactTerminal() {
     }
   };
 
-  const field = "w-full rounded-md border border-emerald-400/30 bg-emerald-950/30 px-3 py-2.5 text-base text-emerald-50 placeholder:text-emerald-300/40 outline-none focus:border-emerald-400/70 focus:ring-1 focus:ring-emerald-400/40 backdrop-blur-sm";
+  const field =
+    "w-full rounded-md border border-emerald-400/30 bg-emerald-950/30 px-3.5 py-2.5 text-base text-emerald-50 placeholder:text-emerald-300/45 outline-none transition-colors focus:border-emerald-400/80 focus:bg-emerald-950/50 focus:ring-1 focus:ring-emerald-400/40 backdrop-blur-sm";
 
   return (
     <form
       onSubmit={submit}
-      className="pointer-events-auto mt-8 w-full max-w-md rounded-2xl border border-emerald-400/25 bg-black/40 p-5 backdrop-blur-xl"
+      className="pointer-events-auto mt-7 w-full max-w-md rounded-2xl border border-emerald-400/25 bg-black/55 p-5 backdrop-blur-xl"
+      style={{ boxShadow: "0 20px 60px -20px rgba(0,0,0,0.7), 0 0 40px -10px rgba(52,211,153,0.2)" }}
     >
+      {/* header row */}
       <div className="mb-4 flex items-center gap-2.5 text-emerald-300">
         <img
           src="/brian-profile.png"
@@ -63,7 +66,13 @@ export function ContactTerminal() {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {/* benefit-driven subhead + reply promise */}
+      <h3 className="text-lg font-semibold text-white">What do you want to build?</h3>
+      <p className="mt-1 text-[13px] leading-relaxed text-slate-300/85">
+        Tell me about the role, the platform, or the idea. I read every message and reply within 24 hours.
+      </p>
+
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <input
           className={field}
           placeholder="Your name"
@@ -82,7 +91,7 @@ export function ContactTerminal() {
       </div>
       <input
         className={`${field} mt-3`}
-        placeholder="Company / organization (optional)"
+        placeholder="Company / organisation (optional)"
         aria-label="Company"
         value={form.company}
         onChange={(e) => setForm({ ...form, company: e.target.value })}
@@ -100,8 +109,8 @@ export function ContactTerminal() {
         <option>Other</option>
       </select>
       <textarea
-        className={`${field} mt-3 min-h-[96px] resize-y`}
-        placeholder="Your message…"
+        className={`${field} mt-3 min-h-[110px] resize-y`}
+        placeholder="Share the big idea — a platform to ship, a role to fill, a problem to solve…"
         aria-label="Message"
         value={form.message}
         onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -110,23 +119,17 @@ export function ContactTerminal() {
       <button
         type="submit"
         disabled={sending}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-500/90 px-4 py-2.5 text-sm font-semibold text-emerald-950 transition-all hover:bg-emerald-400 disabled:opacity-60"
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-400 px-4 py-3 text-sm font-bold text-emerald-950 transition-all hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-60"
+        style={{ boxShadow: "0 0 24px -4px rgba(52,211,153,0.5)" }}
       >
         <Send className="h-4 w-4" />
-        {sending ? "Transmitting…" : "Send transmission"}
+        {sending ? "Transmitting…" : "Send your message"}
+        {!sending && <Sparkles className="ml-0.5 h-3.5 w-3.5 opacity-70" />}
       </button>
 
-      <div className="mt-5 flex items-center justify-center gap-5 border-t border-emerald-400/15 pt-4">
-        <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" className="text-emerald-300/70 transition-colors hover:text-emerald-200" aria-label="GitHub">
-          <Github className="h-5 w-5" />
-        </a>
-        <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-emerald-300/70 transition-colors hover:text-emerald-200" aria-label="LinkedIn">
-          <Linkedin className="h-5 w-5" />
-        </a>
-        <a href={profile.socials.email} className="text-emerald-300/70 transition-colors hover:text-emerald-200" aria-label="Email">
-          <Mail className="h-5 w-5" />
-        </a>
-      </div>
+      <p className="mt-3 text-center text-[11px] text-slate-500">
+        Or email directly · <a href="mailto:jaytmokwena@gmail.com" className="text-emerald-300/80 underline-offset-2 hover:underline">jaytmokwena@gmail.com</a>
+      </p>
     </form>
   );
 }

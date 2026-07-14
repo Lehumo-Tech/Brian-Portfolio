@@ -21,11 +21,12 @@ export function TerminalZone() {
     if (groupRef.current) groupRef.current.visible = fade > 0.01;
     if (screenRef.current) {
       const m = screenRef.current.material as THREE.MeshStandardMaterial;
-      m.emissiveIntensity = 0.6 + fade * 1.2 + Math.sin(elapsed * 3) * 0.05;
+      // calmer glow so the screen supports the form rather than competing
+      m.emissiveIntensity = 0.35 + fade * 0.7 + Math.sin(elapsed * 3) * 0.04;
     }
     if (glowRef.current) {
       const m = glowRef.current.material as THREE.MeshBasicMaterial;
-      m.opacity = fade * (0.15 + Math.sin(elapsed * 2) * 0.05);
+      m.opacity = fade * (0.09 + Math.sin(elapsed * 2) * 0.03);
     }
     if (cursorRef.current) {
       cursorRef.current.visible = Math.sin(elapsed * 4) > 0;
